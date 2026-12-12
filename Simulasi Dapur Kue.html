@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulasi Dapur Kue</title>
+<meta name="claude:search" content="Simulasi interaktif sistem pertidaksamaan linear dua variabel untuk SMK Tata Boga. Siswa memilih jumlah loyang brownies kukus dan bolu karamel dengan persediaan tepung terigu dan gula terbatas, lalu melihat grafik daerah penyelesaian, titik aman, sisa bahan, dan pengecek model pertidaksamaan buatan sendiri. Tampilan berwarna ala dapur kue.">
+<style>
+:root{--bg:#FFF3E6;--card:#FFFFFF;--text:#2B1A12;--muted:#6B5446;--line:#EBCFB5;--bx:#7B4A2D;--by:#D98E04;--lt:#E8650A;--lg:#0E9488;--zone:#BFEBD0;--okc:#13794A;--okbg:#D9F5E6;--bad:#B42318;--badbg:#FDE3E1;--gold:#FFC93C;--navy:#3B1F14;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A110C;--card:#2A1B13;--text:#FBEADB;--muted:#C9AE9A;--line:#4A3326;--bx:#D79A72;--by:#F5B93A;--lt:#FF9B4E;--lg:#3DD6C3;--zone:#1F4A33;--okc:#6FE0A5;--okbg:#123423;--bad:#FF8F86;--badbg:#3B1917;--gold:#FFD25E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A110C;--card:#2A1B13;--text:#FBEADB;--muted:#C9AE9A;--line:#4A3326;--bx:#D79A72;--by:#F5B93A;--lt:#FF9B4E;--lg:#3DD6C3;--zone:#1F4A33;--okc:#6FE0A5;--okbg:#123423;--bad:#FF8F86;--badbg:#3B1917;--gold:#FFD25E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{background:#3B1F14;color:#fff;padding:22px 16px 20px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(45deg,#FFC93C 0 14px,#3B1F14 14px 28px)}
+.hd{max-width:760px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px;font-weight:700;color:#FFC93C}
+.sub{margin:0;color:#F3DCC8;font-size:.95rem}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--bx);border-radius:14px;padding:16px;margin-bottom:16px}
+.c2{border-top-color:var(--by)}.c3{border-top-color:var(--lg)}.c4{border-top-color:var(--lt)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.row .l{min-width:170px;display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600;font-size:.95rem}
+input[type=range]{flex:1 1 180px;min-height:34px}
+#rx{accent-color:var(--bx)}#ry{accent-color:var(--by)}
+input[type=number]{width:84px;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+input:focus-visible{outline:3px solid var(--lt);outline-offset:2px}
+label{font-size:.92rem;color:var(--muted)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.82rem;color:var(--muted);font-weight:700}
+.banner{border-radius:10px;padding:10px 12px;font-weight:700;font-size:.95rem;margin:4px 0 12px}
+.banner.ok{background:var(--okbg);color:var(--okc)}.banner.no{background:var(--badbg);color:var(--bad)}
+.warn{display:none;background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.92rem;font-weight:600}
+.warn.on{display:block}
+.bar{margin-bottom:10px}
+.bar .t{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.track{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.fill{height:100%;border-radius:999px;transition:width .15s}
+svg{width:100%;height:auto;display:block;border-radius:10px}
+.chk{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-bottom:12px}
+.ineq{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ineq span{color:var(--muted)}
+.chip{font-size:.9rem;border-radius:10px;padding:6px 10px;display:none;font-weight:600;margin-top:6px}
+.chip.ok{display:block;background:var(--okbg);color:var(--okc)}
+.chip.no{display:block;background:var(--badbg);color:var(--bad)}
+.note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+:root{--wall2:#FFE3C4;--top:#FFE0BD}@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--wall2:#3A271B;--top:#2B1A10}}:root[data-theme='dark']{--wall2:#3A271B;--top:#2B1A10}
+body{background:linear-gradient(180deg,var(--top) 0,var(--bg) 280px),var(--bg)}
+header{background:linear-gradient(120deg,#3B1F14 0,#8A4120 100%)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero{width:132px;flex:0 0 auto;border-radius:0}
+.card{border-top-width:8px;box-shadow:0 4px 14px rgba(120,60,20,.12)}
+h2{font-size:1.1rem}
+.banner{border:2px solid currentColor}
+</style>
+</head>
+<body>
+<header><div class='hd'>
+<div><h1>Simulasi Dapur Kue</h1>
+<p class='sub'>Hitung dulu di LKM, lalu cek hasilmu di sini.</p></div>
+<svg class='hero' viewBox='0 0 150 112' aria-hidden='true'><path d='M36 42c-15 0-17-24 2-25 4-13 25-15 31-2 17-2 21 19 6 27z' fill='#fff'/><rect x='38' y='40' width='48' height='10' rx='3' fill='#fff' stroke='#E5D5C5'/><circle cx='62' cy='64' r='22' fill='#F6CFA6'/><ellipse cx='54' cy='65' rx='3' ry='4' fill='#1B2A41'/><ellipse cx='70' cy='65' rx='3' ry='4' fill='#1B2A41'/><ellipse cx='47' cy='72' rx='4' ry='2.5' fill='#F4A29A' opacity='.8'/><ellipse cx='77' cy='72' rx='4' ry='2.5' fill='#F4A29A' opacity='.8'/><path d='M56 73q6 7 12 0z' fill='#8A3B2A'/><rect x='40' y='84' width='44' height='28' rx='10' fill='#fff'/><circle cx='62' cy='94' r='2' fill='#E8505B'/><circle cx='62' cy='103' r='2' fill='#E8505B'/><line x1='84' y1='94' x2='106' y2='88' stroke='#fff' stroke-width='9' stroke-linecap='round'/><rect x='94' y='80' width='52' height='6' rx='3' fill='#C98A5B'/><rect x='100' y='64' width='20' height='16' rx='4' fill='#7B4A2D'/><rect x='100' y='64' width='20' height='6' rx='3' fill='#A86A44'/><ellipse cx='134' cy='78' rx='9' ry='3.5' fill='#C98A12'/><rect x='125' y='66' width='18' height='12' fill='#E6A817'/><ellipse cx='134' cy='66' rx='9' ry='3.5' fill='#F7D065'/><path d='M122 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='#FFC93C'/></svg>
+</div></header>
+<main>
+
+<section class="card">
+<h2>1. Data dari LKM</h2>
+<div class="wrap"><table>
+<thead><tr><th>Kue (satu loyang)</th><th>Tepung terigu</th><th>Gula pasir</th></tr></thead>
+<tbody>
+<tr><td>Brownies kukus (20 x 20 cm)</td><td>100 g</td><td>150 g</td></tr>
+<tr><td>Bolu karamel sarang semut (diameter 24 cm)</td><td>150 g</td><td>500 g</td></tr>
+<tr><td><b>Persediaan</b></td><td><b>1.200 g</b></td><td><b>2.500 g</b></td></tr>
+</tbody></table></div>
+<p class="note">Kue dibuat per loyang utuh. Bahan lain dianggap cukup.</p>
+</section>
+
+<section class="card c2">
+<h2>2. Pilih jumlah loyang</h2>
+<div class="row"><span class="l"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="width:26px"><rect x="2" y="6" width="22" height="16" rx="3" fill="var(--bx)"/><rect x="2" y="6" width="22" height="5" rx="2" fill="#A86A44"/><circle cx="9" cy="16" r="1.5" fill="#E8C9A8"/><circle cx="16" cy="17" r="1.5" fill="#E8C9A8"/></svg>Brownies kukus</span>
+<input type="range" id="rx" min="0" max="14" step="1" value="3" aria-label="Jumlah loyang brownies kukus">
+<input type="number" id="nx" min="0" max="14" step="1" value="3" inputmode="numeric"></div>
+<div class="row"><span class="l"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="width:26px"><ellipse cx="13" cy="19" rx="11" ry="5" fill="#B8730A"/><path d="M2 19v-6a11 6 0 0 1 22 0v6a11 5 0 0 1 -22 0z" fill="var(--by)"/><ellipse cx="13" cy="13" rx="11" ry="5" fill="#F7C95A"/></svg>Bolu karamel</span>
+<input type="range" id="ry" min="0" max="9" step="1" value="2" aria-label="Jumlah loyang bolu karamel">
+<input type="number" id="ny" min="0" max="9" step="1" value="2" inputmode="numeric"></div>
+<div class="warn" id="warn" role="alert"></div>
+<div class="banner ok" id="banner">-</div>
+<div class="bar"><div class="t"><span>Tepung terigu terpakai</span><span id="tt">-</span></div><div class="track"><div class="fill" id="ft"></div></div></div>
+<div class="bar"><div class="t"><span>Gula pasir terpakai</span><span id="tg">-</span></div><div class="track"><div class="fill" id="fg"></div></div></div>
+</section>
+
+<section class='card' style='border-top-color:var(--gold)'>
+<h2>Etalase dan rak bahan</h2>
+<svg id='kitchen' viewBox='0 0 640 230' role='img' aria-label='Gambar dapur kue yang menunjukkan sisa tepung dan gula serta jumlah kue yang dibuat'></svg>
+<p class='note'>Isi karung menunjukkan sisa bahan. Satu kue mewakili satu loyang.</p>
+</section>
+
+<section class="card c3">
+<h2>3. Grafik daerah penyelesaian</h2>
+<svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Grafik batas tepung dan gula, daerah aman berwarna hijau, dan titik pilihan"></svg>
+<p class="note">Titik hijau kecil adalah kombinasi loyang utuh yang masih aman. Titik abu-abu melebihi persediaan.</p>
+</section>
+
+<section class="card c4">
+<h2>4. Cocokkan model pertidaksamaanmu</h2>
+<p class="note" style="margin:0 0 10px">Misalkan x = jumlah loyang brownies kukus dan y = jumlah loyang bolu karamel. Isi bentuk a x + b y ≤ c milikmu. Bentuk yang setara (sudah disederhanakan) juga benar.</p>
+<div class="chk"><b>Tepung</b>
+<div class="ineq"><input type="number" id="ta" aria-label="a tepung" inputmode="decimal"><span>x +</span><input type="number" id="tb" aria-label="b tepung" inputmode="decimal"><span>y ≤</span><input type="number" id="tc" aria-label="c tepung" inputmode="decimal"></div></div>
+<div class="chip" id="cT"></div>
+<div class="chk"><b>Gula</b>
+<div class="ineq"><input type="number" id="ga" aria-label="a gula" inputmode="decimal"><span>x +</span><input type="number" id="gb" aria-label="b gula" inputmode="decimal"><span>y ≤</span><input type="number" id="gc" aria-label="c gula" inputmode="decimal"></div></div>
+<div class="chip" id="cG"></div>
+<p class="note">Jika berbeda, periksa takaran per loyang, persediaan, dan arah tanda pertidaksamaannya.</p>
+<p class="note">Sumber takaran: resep brownies kukus dari IDN Times (4 butir telur, loyang 20 x 20 cm) dan resep bolu karamel sarang semut dari Pontianak Post (kanal Lisa Hwang, loyang 24 cm). Persediaan bahan adalah rancangan soal.</p>
+</section>
+</main>
+<script>
+var A1=100,B1=150,A2=150,B2=500,CT=1200,CG=2500,XM=14,YM=9;
+var $=function(i){return document.getElementById(i)};
+function f(n){return n.toLocaleString('id-ID',{maximumFractionDigits:0})}
+function parse(v){return parseFloat(String(v).replace(',','.'))}
+function clipPoly(poly,a,b,c){
+ var out=[],n=poly.length;
+ for(var i=0;i<n;i++){var p=poly[i],q=poly[(i+1)%n],fp=a*p[0]+b*p[1]-c,fq=a*q[0]+b*q[1]-c;
+  if(fp<=0)out.push(p);
+  if((fp<0&&fq>0)||(fp>0&&fq<0)){var t=fp/(fp-fq);out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]);}}
+ return out;
+}
+function linePts(a,b,c){
+ var x1=0,y1=c/b,x2=c/a,y2=0;
+ if(y1>YM){y1=YM;x1=(c-b*YM)/a}
+ if(x2>XM){x2=XM;y2=(c-a*XM)/b}
+ return [[x1,y1],[x2,y2]];
+}
+function chart(x,y,ok){
+ var x0=60,x1=620,y0=20,y1=290;
+ function X(v){return x0+(x1-x0)*v/XM}
+ function Y(v){return y1-(y1-y0)*v/YM}
+ var s='<rect width="640" height="340" fill="var(--card)"/>';
+ for(var i=0;i<=XM;i++){s+='<line x1="'+X(i)+'" y1="'+y0+'" x2="'+X(i)+'" y2="'+y1+'" stroke="var(--line)" stroke-width="1"/>';if(i%2===0)s+='<text x="'+X(i)+'" y="'+(y1+17)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+i+'</text>';}
+ for(i=0;i<=YM;i++){s+='<line x1="'+x0+'" y1="'+Y(i)+'" x2="'+x1+'" y2="'+Y(i)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(x0-8)+'" y="'+(Y(i)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+i+'</text>';}
+ var poly=[[0,0],[XM,0],[XM,YM],[0,YM]];
+ poly=clipPoly(poly,A1,B1,CT);poly=clipPoly(poly,A2,B2,CG);
+ s+='<polygon points="'+poly.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'" fill="var(--zone)" opacity="0.85"/>';
+ var lt=linePts(A1,B1,CT),lg=linePts(A2,B2,CG);
+ s+='<line x1="'+X(lt[0][0])+'" y1="'+Y(lt[0][1])+'" x2="'+X(lt[1][0])+'" y2="'+Y(lt[1][1])+'" stroke="var(--lt)" stroke-width="3.5" stroke-linecap="round"/>';
+ s+='<line x1="'+X(lg[0][0])+'" y1="'+Y(lg[0][1])+'" x2="'+X(lg[1][0])+'" y2="'+Y(lg[1][1])+'" stroke="var(--lg)" stroke-width="3.5" stroke-linecap="round"/>';
+ for(var i2=0;i2<=XM;i2++)for(var j=0;j<=YM;j++){
+  var fe=(A1*i2+B1*j<=CT)&&(A2*i2+B2*j<=CG);
+  s+='<circle cx="'+X(i2)+'" cy="'+Y(j)+'" r="'+(fe?3.5:2)+'" fill="'+(fe?'#1E9E5A':'var(--muted)')+'" opacity="'+(fe?0.9:0.55)+'"/>';}
+ s+='<rect x="'+(x1-176)+'" y="26" width="170" height="68" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>';
+ s+='<line x1="'+(x1-166)+'" y1="42" x2="'+(x1-140)+'" y2="42" stroke="var(--lt)" stroke-width="4"/><text x="'+(x1-132)+'" y="46" font-size="12" fill="var(--text)">Batas tepung</text>';
+ s+='<line x1="'+(x1-166)+'" y1="60" x2="'+(x1-140)+'" y2="60" stroke="var(--lg)" stroke-width="4"/><text x="'+(x1-132)+'" y="64" font-size="12" fill="var(--text)">Batas gula</text>';
+ s+='<rect x="'+(x1-166)+'" y="72" width="26" height="12" rx="3" fill="var(--zone)"/><text x="'+(x1-132)+'" y="82" font-size="12" fill="var(--text)">Daerah aman</text>';
+ var col=ok?'#1E9E5A':'#D92D20';
+ s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="10" fill="'+col+'" stroke="#fff" stroke-width="3"/>';
+ var px=Math.min(x1-100,Math.max(x0+4,X(x)+14)),py=Math.max(y0+4,Math.min(y1-30,Y(y)-34));
+ s+='<rect x="'+px+'" y="'+py+'" width="86" height="24" rx="12" fill="var(--card)" stroke="'+col+'" stroke-width="2"/><text x="'+(px+43)+'" y="'+(py+12)+'" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="var(--text)">('+x+', '+y+')</text>';
+ s+='<text x="'+((x0+x1)/2)+'" y="326" text-anchor="middle" font-size="12" fill="var(--muted)">Brownies kukus, x (loyang)</text>';
+ s+='<text transform="translate(16,'+((y0+y1)/2)+') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">Bolu karamel, y (loyang)</text>';
+ $('chart').innerHTML=s;
+}
+function bar(id,tid,used,cap){
+ var p=Math.min(100,used/cap*100),over=used>cap;
+ $(id).style.width=p+'%';$(id).style.background=over?'var(--bad)':(p>85?'var(--by)':'var(--okc)');
+ $(tid).textContent=f(used)+' g dari '+f(cap)+' g'+(over?' (kurang '+f(used-cap)+' g)':' (sisa '+f(cap-used)+' g)');
+}
+function show(x,y){
+ var w=$('warn'),bad=isNaN(x)||isNaN(y)||x<0||y<0||x>XM||y>YM||x%1!==0||y%1!==0;
+ if(bad){w.textContent='Isi jumlah loyang berupa bilangan bulat. Brownies kukus 0 sampai '+XM+', bolu karamel 0 sampai '+YM+'.';w.className='warn on';return;}
+ w.className='warn';
+ var ut=A1*x+A2*y,ug=B1*x+B2*y,okt=ut<=CT,okg=ug<=CG,ok=okt&&okg,b=$('banner');
+ if(ok){b.className='banner ok';b.textContent='Aman. Bahan cukup untuk '+x+' loyang brownies kukus dan '+y+' loyang bolu karamel.';}
+ else{b.className='banner no';b.textContent='Melebihi persediaan:'+(okt?'':' tepung terigu')+(!okt&&!okg?' dan':'')+(okg?'':' gula pasir')+'. Kurangi jumlah loyang.';}
+ bar('ft','tt',ut,CT);bar('fg','tg',ug,CG);chart(x,y,ok);kitchen(x,y,ut,ug,ok);
+}
+function sack(cx,used,cap,nm,col){
+ var w=84,h=130,x=cx-w/2,t=76,rem=Math.max(0,(cap-used)/cap),fh=rem*(h-10),over=used>cap;
+ return `<path d='M${cx-16} ${t}l-4 -13h40l-4 13z' fill='#C9A66B'/><rect x='${x}' y='${t}' width='${w}' height='${h}' rx='14' fill='var(--line)' stroke='${over?'#D92D20':'#8B6B4A'}' stroke-width='3'/><rect x='${x+4}' y='${t+h-5-fh}' width='${w-8}' height='${fh}' rx='10' fill='${col}'/><rect x='${cx-30}' y='${t+30}' width='60' height='22' rx='11' fill='#fff' opacity='.92'/><text x='${cx}' y='${t+41}' text-anchor='middle' dominant-baseline='central' font-size='12' font-weight='700' fill='#2B1A12'>${nm}</text><text x='${cx}' y='224' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>${over?'kurang '+f(used-cap):'sisa '+f(cap-used)} g</text>`;
+}
+function brown(cx,cy){return `<rect x='${cx-17}' y='${cy-9}' width='34' height='18' rx='4' fill='#7B4A2D'/><rect x='${cx-17}' y='${cy-9}' width='34' height='7' rx='3' fill='#A86A44'/><circle cx='${cx-6}' cy='${cy+3}' r='1.6' fill='#E8C9A8'/><circle cx='${cx+7}' cy='${cy+4}' r='1.6' fill='#E8C9A8'/>`}
+function bolu(cx,cy){return `<ellipse cx='${cx}' cy='${cy+8}' rx='17' ry='6' fill='#B8730A'/><rect x='${cx-17}' y='${cy-6}' width='34' height='14' fill='#E6A817'/><ellipse cx='${cx}' cy='${cy-6}' rx='17' ry='6' fill='#F7D065'/><circle cx='${cx-6}' cy='${cy-6}' r='1.5' fill='#C98A12'/><circle cx='${cx+5}' cy='${cy-5}' r='1.5' fill='#C98A12'/>`}
+function kitchen(x,y,ut,ug,ok){
+ var s=`<rect width='640' height='230' fill='var(--wall2)'/><rect x='0' y='212' width='640' height='18' fill='#B9784A'/>`;
+ s+=`<text x='120' y='38' text-anchor='middle' font-size='13' font-weight='700' fill='var(--text)'>Persediaan bahan</text>`;
+ s+=sack(72,ut,CT,'Tepung','#F3DFB8')+sack(168,ug,CG,'Gula','#E4EEFA');
+ s+=`<text x='270' y='36' font-size='13' font-weight='700' fill='var(--text)'>Brownies kukus: ${x} loyang</text>`;
+ for(var i=0;i<x;i++)s+=brown(284+(i%7)*46,62+Math.floor(i/7)*30);
+ s+=`<rect x='262' y='108' width='360' height='5' rx='2' fill='#B9784A'/>`;
+ s+=`<text x='270' y='134' font-size='13' font-weight='700' fill='var(--text)'>Bolu karamel: ${y} loyang</text>`;
+ for(i=0;i<y;i++)s+=bolu(284+i*40,164);
+ s+=`<rect x='262' y='186' width='360' height='5' rx='2' fill='#B9784A'/>`;
+ s+=`<rect x='470' y='8' width='160' height='26' rx='13' fill='${ok?'#1E9E5A':'#D92D20'}'/><text x='550' y='21' text-anchor='middle' dominant-baseline='central' font-size='13' font-weight='700' fill='#fff'>${ok?'Bahan cukup':'Bahan kurang!'}</text>`;
+ $('kitchen').innerHTML=s;
+}
+function sync(){show(parse($('nx').value),parse($('ny').value))}
+$('rx').addEventListener('input',function(){$('nx').value=$('rx').value;sync()});
+$('ry').addEventListener('input',function(){$('ny').value=$('ry').value;sync()});
+$('nx').addEventListener('input',function(){var v=parse($('nx').value);if(!isNaN(v)&&v>=0&&v<=XM)$('rx').value=v;sync()});
+$('ny').addEventListener('input',function(){var v=parse($('ny').value);if(!isNaN(v)&&v>=0&&v<=YM)$('ry').value=v;sync()});
+function eqCheck(ids,A,B,C,out){
+ var a=parse($(ids[0]).value),b=parse($(ids[1]).value),c=parse($(ids[2]).value),el=$(out);
+ if([ids[0],ids[1],ids[2]].every(function(i){return $(i).value===''})||isNaN(a)||isNaN(b)||isNaN(c)){el.className='chip';el.textContent='';return}
+ var k=a/A,tol=1e-6,ok=a>0&&Math.abs(b-k*B)<=tol*Math.abs(k*B)+1e-9&&Math.abs(c-k*C)<=tol*Math.abs(k*C)+1e-9;
+ if(ok){el.className='chip ok';el.textContent='Cocok. Bentuk ini benar.'}
+ else{el.className='chip no';el.textContent='Belum cocok. Periksa lagi koefisien dan persediaannya.'}
+}
+function checks(){eqCheck(['ta','tb','tc'],A1,B1,CT,'cT');eqCheck(['ga','gb','gc'],A2,B2,CG,'cG')}
+['ta','tb','tc','ga','gb','gc'].forEach(function(i){$(i).addEventListener('input',checks)});
+sync();
+</script>
+</body>
+</html>
